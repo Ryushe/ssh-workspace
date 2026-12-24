@@ -85,6 +85,10 @@ class ServiceTests(unittest.TestCase):
                 workspace.attach(self.args())
         self.assertEqual(checked.call_count, 1)
 
+    def test_one_memory_kill_does_not_stop_the_herdr_workspace(self):
+        unit = (path.parents[1] / 'systemd/ssh-workspace-herdr.service').read_text().splitlines()
+        self.assertIn('OOMPolicy=continue', unit)
+
 
 if __name__ == '__main__':
     unittest.main()

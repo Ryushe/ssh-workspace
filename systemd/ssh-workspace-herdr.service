@@ -8,6 +8,9 @@ WorkingDirectory=%h
 Environment="PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin"
 ExecStart=%h/.local/bin/ssh-workspace server herdr
 KillMode=control-group
+# Every pane runs in here. If one program runs out of memory, only that program ends.
+# The default (stop) ends the whole workspace.
+OOMPolicy=continue
 TimeoutStopSec=15
 MemoryAccounting=yes
 CPUAccounting=yes

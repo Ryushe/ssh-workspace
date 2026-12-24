@@ -181,6 +181,24 @@ client`), verified with 0.9.0. This internal upstream entrypoint may change in
 future releases. It avoids the implicit server creation performed by bare
 `herdr`. Recheck compatibility when upgrading herdr.
 
+## When memory runs out
+
+By default systemd stops a whole service when one program in it runs out of
+memory. All herdr panes run in one service, so one runaway script used to end
+every session. The herdr unit sets `OOMPolicy=continue`: Linux ends one program
+at a time and the workspace stays up.
+
+To apply this to a workspace that is already running, rerun `./install.sh server`.
+It reloads the unit and restarts nothing. Check it with:
+
+```bash
+systemctl --user show ssh-workspace-herdr.service -p OOMPolicy
+```
+
+A memory group for each pane is a separate step. It belongs to the herdr config,
+through `default_shell`: see `herdr-pane-shell` in the `herdr` package of the
+dotfiles repository.
+
 ## Reuse an existing tmux workspace
 
 For a machine with an existing wrapper that already manages its systemd service:
